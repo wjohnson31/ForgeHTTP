@@ -1,0 +1,7 @@
+services:
+  forgehttp:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./public:/app/public:ro

@@ -1,0 +1,9 @@
+.git
+.gitignore
+build
+build-asan
+build-tsan
+**/*.o
+**/*.a
+**/*.d
+.DS_Store

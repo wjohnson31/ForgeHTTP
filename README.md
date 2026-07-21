@@ -19,6 +19,22 @@ cmake -S . -B build-tsan -DFORGEHTTP_TSAN=ON
 
 On non-Linux systems CMake builds the portable parser/core tests only, because the server deliberately depends on `epoll`, `eventfd`, `accept4`, and Linux `sendfile`.
 
+## Docker
+
+Build and run the Linux server from macOS or any Docker host:
+
+```bash
+docker compose up --build
+```
+
+Then open `http://localhost:8080/` or check `http://localhost:8080/health`.
+
+Override server flags with `command`, for example:
+
+```bash
+docker compose run --rm --service-ports forgehttp --mode thread-per-connection --port 8080 --root /app/public --host 0.0.0.0
+```
+
 ## Run
 
 ```bash
